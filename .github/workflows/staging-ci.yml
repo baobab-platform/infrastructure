@@ -69,7 +69,7 @@ jobs:
         working-directory: deploy/runtime-helper
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
@@ -84,7 +84,7 @@ jobs:
       - name: Build helper image
         run: docker build --build-arg REVISION="$GITHUB_SHA" -t baobab-runtime-helper:test -f Dockerfile ../..
       - name: Scan helper image
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: baobab-runtime-helper:test
           severity: HIGH,CRITICAL
